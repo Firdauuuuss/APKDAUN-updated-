@@ -1,0 +1,47 @@
+name: daunsehat_app
+description: >
+  DaunSehat - Aplikasi deteksi penyakit daun tanaman berbasis Flutter
+  yang terintegrasi dengan Machine Learning API (Tahap 3 - MVP).
+publish_to: "none"
+version: 0.4.0+2
+
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Pengelolaan state & logika aplikasi (lapisan "logic", terpisah dari UI)
+  provider: ^6.1.2
+
+  # Komunikasi dengan ML API (REST) - dipakai oleh RestMlApiService
+  http: ^1.2.2
+
+  # Pengambilan foto dari kamera / galeri (F-02, F-03)
+  image_picker: ^1.1.2
+
+  # Kompresi & pemrosesan gambar sebelum dikirim (F-04)
+  image: ^4.2.0
+
+  # Lokasi penyimpanan berkas pada perangkat (foto hasil kompresi, dsb.)
+  path_provider: ^2.1.3
+
+  # Penyimpanan data lokal: sesi login & riwayat deteksi (F-11)
+  shared_preferences: ^2.2.3
+
+  # Hash kata sandi (NF-05: kata sandi tidak disimpan sebagai teks biasa)
+  crypto: ^3.0.3
+
+  # Format tanggal pada riwayat deteksi
+  intl: ^0.19.0
+
+  cupertino_icons: ^1.0.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true

@@ -1,0 +1,36 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.buildlog/
+.history
+.svn/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# VS Code related
+.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+
+# File hasil build native tetap diabaikan, tetapi folder android/ios/dsb.
+# TIDAK diabaikan agar ikut tersimpan di repositori Git setelah dibuat
+# melalui `flutter create .` (lihat README).
+**/android/app/build/
+**/ios/Flutter/Flutter.podspec
+**/ios/Pods/
