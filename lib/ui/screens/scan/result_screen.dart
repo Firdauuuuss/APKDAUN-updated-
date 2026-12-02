@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../../core/constants.dart';
 import '../../../core/shell_navigation.dart';
+import '../../../data/disease_repository.dart';
 import '../../../providers/scan_provider.dart';
 import '../../widgets/app_buttons.dart';
 import '../../widgets/confidence_bar.dart';
@@ -10,7 +11,7 @@ import '../../widgets/leaf_photo.dart';
 import 'scan_screen.dart';
 
 /// Halaman Hasil Deteksi (F-07, F-08): menampilkan diagnosis, tingkat
-/// keyakinan, penjelasan, rekomendasi penanganan, dan penafian.
+/// keyakinan, latensi respons, penjelasan, rekomendasi penanganan, dan penafian.
 class ResultScreen extends StatelessWidget {
   const ResultScreen({super.key});
 
@@ -19,9 +20,17 @@ class ResultScreen extends StatelessWidget {
     final provider = context.watch<ScanProvider>();
     final disease = provider.resultDisease;
     final confidence = provider.resultConfidence ?? 0;
+    final detectedPlantName = provider.selectedPlant?.name ??
+        DiseaseRepository().findPlantById(disease?.plantId)?.name ??
+        '-';
+    final latencyMs = provider.lastEndToEndMs ?? provider.lastDetection?.latencyMs;
+    final modelVersion = provider.lastDetection?.modelVersion;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Hasil Deteksi'), automaticallyImplyLeading: false),
+      appBar: AppBar(
+        title: const Text('Hasil Deteksi'),
+        automaticallyImplyLeading: false,
+      ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -30,16 +39,25 @@ class ResultScreen extends StatelessWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                LeafPhoto(imagePath: provider.compressedImage?.dataUri, size: 84, borderRadius: 10),
+                LeafPhoto(
+                  imagePath: provider.compressedImage?.dataUri,
+                  size: 84,
+                  borderRadius: 10,
+                ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 2,
+                        ),
                         decoration: BoxDecoration(
-                          color: disease?.isHealthy == true ? AppColors.primaryLight : AppColors.errorBg,
+                          color: disease?.isHealthy == true
+                              ? AppColors.primaryLight
+                              : AppColors.errorBg,
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
@@ -47,17 +65,36 @@ class ResultScreen extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.bold,
-                            color: disease?.isHealthy == true ? AppColors.primary : AppColors.error,
+                            color: disease?.isHealthy == true
+                                ? AppColors.primary
+                                : AppColors.error,
                           ),
                         ),
                       ),
                       const SizedBox(height: 4),
                       Text(
                         disease?.name ?? 'Tidak diketahui',
-                        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                        style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
-                      Text('Tanaman: ${provider.selectedPlant?.name ?? '-'}',
-                          style: const TextStyle(color: AppColors.textMuted, fontSize: 14)),
+                      Text(
+                        'Tanaman: $detectedPlantName',
+                        style: const TextStyle(
+                          color: AppColors.textMuted,
+                          fontSize: 14,
+                        ),
+                      ),
+                      if (latencyMs != null)
+                        Text(
+                          'Waktu deteksi: ${latencyMs.toStringAsFixed(0)} ms'
+                          '${modelVersion != null ? ' • $modelVersion' : ''}',
+                          style: const TextStyle(
+                            color: AppColors.textMuted,
+                            fontSize: 12.5,
+                          ),
+                        ),
                     ],
                   ),
                 ),
@@ -66,15 +103,26 @@ class ResultScreen extends StatelessWidget {
             const SizedBox(height: 16),
             ConfidenceBar(confidence: confidence),
             const SizedBox(height: 16),
-            const Text('Penjelasan', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
+            const Text(
+              'Penjelasan',
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+            ),
             const SizedBox(height: 4),
-            Text(disease?.description ?? '-', style: const TextStyle(fontSize: 14)),
+            Text(
+              disease?.description ?? '-',
+              style: const TextStyle(fontSize: 14),
+            ),
             const SizedBox(height: 14),
             if (disease != null && !disease.isHealthy) ...[
-              const Text('Rekomendasi Penanganan',
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
+              const Text(
+                'Rekomendasi Penanganan',
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+              ),
               const SizedBox(height: 4),
-              Text(disease.treatment, style: const TextStyle(fontSize: 14, height: 1.4)),
+              Text(
+                disease.treatment,
+                style: const TextStyle(fontSize: 14, height: 1.4),
+              ),
               const SizedBox(height: 14),
             ],
             Container(
@@ -98,8 +146,10 @@ class ResultScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 6),
-            const Text('Hasil tersimpan otomatis di Riwayat.',
-                style: TextStyle(fontSize: 14, color: AppColors.textMuted)),
+            const Text(
+              'Hasil tersimpan otomatis di Riwayat.',
+              style: TextStyle(fontSize: 14, color: AppColors.textMuted),
+            ),
             const SizedBox(height: 20),
             Row(
               children: [

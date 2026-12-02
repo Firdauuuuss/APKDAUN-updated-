@@ -2,9 +2,7 @@
 enum DetectionStatus { success, lowConfidence }
 
 /// Model data riwayat deteksi (entitas `detections` pada rancangan
-/// basis data Tahap 2). Satu objek [Detection] merepresentasikan satu
-/// baris riwayat: foto yang dikirim, tanaman yang dipilih (opsional),
-/// hasil yang dikembalikan ML API, dan kapan deteksi dilakukan.
+/// basis data Tahap 2), dilengkapi pencatatan latensi end-to-end (`latencyMs`).
 class Detection {
   final String id;
   final String userId;
@@ -15,6 +13,7 @@ class Detection {
   final String modelVersion;
   final DetectionStatus status;
   final DateTime createdAt;
+  final double? latencyMs;
 
   const Detection({
     required this.id,
@@ -26,6 +25,7 @@ class Detection {
     required this.status,
     required this.createdAt,
     this.plantId,
+    this.latencyMs,
   });
 
   Map<String, dynamic> toJson() => {
@@ -38,6 +38,7 @@ class Detection {
         'modelVersion': modelVersion,
         'status': status.name,
         'createdAt': createdAt.toIso8601String(),
+        if (latencyMs != null) 'latencyMs': latencyMs,
       };
 
   factory Detection.fromJson(Map<String, dynamic> json) {
@@ -54,6 +55,7 @@ class Detection {
         orElse: () => DetectionStatus.success,
       ),
       createdAt: DateTime.parse(json['createdAt'] as String),
+      latencyMs: (json['latencyMs'] as num?)?.toDouble(),
     );
   }
 }

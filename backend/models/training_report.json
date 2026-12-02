@@ -1,0 +1,177 @@
+{
+  "model_version": "2.0.0-dinov2-field-onnx",
+  "backbone": [
+    "Xenova/dinov2-small (ViT-S/14 masked patch pooling)",
+    "onnx-community/mobilenet_v2_1.0_224-plant-disease-identification-ONNX (leaf-isolated)",
+    "onnxmodelzoo/mobilenetv2-12"
+  ],
+  "classes": [
+    "Tomato_Late_blight",
+    "Tomato_healthy",
+    "Pepper_Bacterial_spot",
+    "Pepper_healthy",
+    "Rice_Blast",
+    "Rice_healthy",
+    "Mango_Anthracnose",
+    "Mango_healthy"
+  ],
+  "plant_classes": [
+    "tomat",
+    "cabai",
+    "padi",
+    "mangga"
+  ],
+  "train_samples_raw": 330,
+  "train_samples_augmented": 1320,
+  "test_samples_unseen": 110,
+  "non_leaf_samples": 38,
+  "held_out_test_accuracy": 0.9818,
+  "held_out_macro_f1": 0.9843,
+  "held_out_plant_species_accuracy": 0.9909,
+  "ood_leaf_vs_nonleaf_accuracy": 1.0,
+  "classification_report": {
+    "Tomato_Late_blight": {
+      "precision": 0.9375,
+      "recall": 1.0,
+      "f1-score": 0.967741935483871,
+      "support": 15.0
+    },
+    "Tomato_healthy": {
+      "precision": 1.0,
+      "recall": 0.8666666666666667,
+      "f1-score": 0.9285714285714286,
+      "support": 15.0
+    },
+    "Pepper_Bacterial_spot": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 22.0
+    },
+    "Pepper_healthy": {
+      "precision": 0.9565217391304348,
+      "recall": 1.0,
+      "f1-score": 0.9777777777777777,
+      "support": 22.0
+    },
+    "Rice_Blast": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 9.0
+    },
+    "Rice_healthy": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 9.0
+    },
+    "Mango_Anthracnose": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 9.0
+    },
+    "Mango_healthy": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 9.0
+    },
+    "accuracy": 0.9818181818181818,
+    "macro avg": {
+      "precision": 0.9867527173913043,
+      "recall": 0.9833333333333334,
+      "f1-score": 0.9842613927291347,
+      "support": 110.0
+    },
+    "weighted avg": {
+      "precision": 0.9827816205533597,
+      "recall": 0.9818181818181818,
+      "f1-score": 0.9814164688358237,
+      "support": 110.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      15,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      13,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      22,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      22,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      9,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      9,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      9,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      9
+    ]
+  ]
+}

@@ -1,15 +1,9 @@
 import '../models/disease.dart';
 import '../models/plant.dart';
 
-/// Sumber data tanaman & penyakit yang dikelola di sisi aplikasi (bukan
-/// di server ML), sesuai keputusan pada Laporan Tahap 2 bagian 4.1:
-/// "server hanya mengembalikan label dan keyakinan, sedangkan penjelasan
-/// dan rekomendasi dikelola di sisi aplikasi".
-///
-/// Pada MVP ini data disimpan sebagai daftar statis di dalam kode
-/// (in-memory). Struktur kelas sengaja dipisah sebagai repository agar
-/// pada tahap berikutnya sumber data ini dapat diganti tanpa mengubah
-/// kode UI, misalnya dipindah ke berkas JSON lokal atau basis data.
+/// Sumber data tanaman & penyakit yang telah diselaraskan dengan rujukan
+/// fitopatologi pertanian (gejala visual, taksonomi patogen, dan penanganan
+/// budidaya awal yang aman sebelum konsultasi penyuluh).
 class DiseaseRepository {
   static const List<Plant> _plants = [
     Plant(id: 'tomat', name: 'Tomat'),
@@ -25,24 +19,34 @@ class DiseaseRepository {
       labelApi: 'Tomato_Late_blight',
       name: 'Hawar Daun (Late Blight)',
       description:
-          'Penyakit pada daun tomat yang ditandai bercak cokelat tidak '
-          'beraturan dan dapat menyebar cepat pada kondisi lembap.',
-      symptoms: 'Bercak cokelat kebasahan pada daun, menyebar dari tepi daun.',
-      causes: 'Jamur Phytophthora infestans, berkembang pada kelembapan tinggi.',
+          'Penyakit destruktif pada daun tomat yang ditandai bercak cokelat '
+          'kehitaman kebasahan (water-soaked) dan menyebar cepat saat udara '
+          'sejuk serta kelembapan tinggi.',
+      symptoms:
+          'Bercak cokelat tua kebasahan mulai dari tepi atau ujung daun yang '
+          'meluas cepat; pada cuaca lembap sering tampak lapisan spora putih '
+          'tipis di permukaan bawah daun.',
+      causes:
+          'Patogen oomisetes (cendawan semu) Phytophthora infestans, dipicu '
+          'kelembapan tinggi (>85%) dan suhu sejuk-lembap.',
       treatment:
-          '1. Pisahkan tanaman yang terinfeksi parah.\n'
-          '2. Kurangi kelembapan di sekitar tanaman.\n'
-          '3. Tanyakan pilihan obat pada penyuluh setempat.',
+          '1. Pangkas dan musnahkan bagian tanaman yang terinfeksi berat di luar lahan.\n'
+          '2. Perbaiki sirkulasi udara antar-tanaman dan hindari penyiraman curah dari atas tajuk.\n'
+          '3. Konsultasikan penggunaan fungisida berbahan aktif yang tepat pada penyuluh pertanian setempat.',
     ),
     Disease(
       id: 'tomat_sehat',
       plantId: 'tomat',
       labelApi: 'Tomato_healthy',
       name: 'Tomat Sehat',
-      description: 'Daun tomat tidak menunjukkan gejala penyakit.',
-      symptoms: 'Warna daun hijau merata, tidak ada bercak.',
+      description:
+          'Daun tomat dalam kondisi fisiologis baik dan tidak menunjukkan '
+          'gejala bercak patogen maupun nekrosis.',
+      symptoms: 'Permukaan daun hijau segar merata, tulang daun normal, tanpa bercak.',
       causes: '-',
-      treatment: 'Pertahankan penyiraman teratur dan pemupukan sesuai jadwal.',
+      treatment:
+          'Pertahankan sanitasi kebun, penyiraman teratur di pangkal batang, '
+          'serta pemupukan berimbang sesuai fase tumbuh.',
       isHealthy: true,
     ),
     Disease(
@@ -50,23 +54,33 @@ class DiseaseRepository {
       plantId: 'cabai',
       labelApi: 'Pepper_Bacterial_spot',
       name: 'Bercak Bakteri',
-      description: 'Infeksi bakteri yang menimbulkan bercak kecil pada daun cabai.',
-      symptoms: 'Bercak kecil kehitaman dengan tepi kekuningan.',
-      causes: 'Bakteri Xanthomonas campestris, menyebar lewat percikan air hujan.',
+      description:
+          'Infeksi bakteri pada daun cabai yang menimbulkan bercak nekrotik '
+          'kecil dan memicu kerontokan daun pada serangan lanjut.',
+      symptoms:
+          'Bercak kecil kebasahan berwarna cokelat tua hingga kehitaman dengan '
+          'tepi kekuningan (halo klorotik); daun terserang mudah menguning dan gugur.',
+      causes:
+          'Bakteri Xanthomonas campestris pv. vesicatoria (Xanthomonas euvesicatoria), '
+          'menyebar melalui percikan air hujan, alat pertanian, atau benih terinfeksi.',
       treatment:
-          '1. Buang daun yang terinfeksi berat.\n'
-          '2. Hindari penyiraman dari atas daun.\n'
-          '3. Konsultasikan penggunaan bakterisida pada penyuluh.',
+          '1. Kumpulkan dan musnahkan daun gugur maupun daun yang terinfeksi parah.\n'
+          '2. Gunakan mulsa dan hindari penyiraman dari atas daun untuk menekan percikan air.\n'
+          '3. Konsultasikan pengendalian bakterisida tembaga/hayati pada penyuluh setempat.',
     ),
     Disease(
       id: 'cabai_sehat',
       plantId: 'cabai',
       labelApi: 'Pepper_healthy',
       name: 'Cabai Sehat',
-      description: 'Daun cabai tidak menunjukkan gejala penyakit.',
-      symptoms: 'Warna daun hijau merata.',
+      description:
+          'Daun cabai tampak segar dan bebas dari gejala bercak bakteri, '
+          'antraknosa, maupun klorosis patogenik.',
+      symptoms: 'Helai daun hijau merata, tepi rata tidak menggulung, tanpa bercak.',
       causes: '-',
-      treatment: 'Pertahankan perawatan rutin dan pemantauan berkala.',
+      treatment:
+          'Lanjutkan perawatan rutin, drainase bedengan yang baik, serta '
+          'pemantauan hama-penyakit secara berkala.',
       isHealthy: true,
     ),
     Disease(
@@ -74,23 +88,31 @@ class DiseaseRepository {
       plantId: 'padi',
       labelApi: 'Rice_Blast',
       name: 'Blas Daun',
-      description: 'Penyakit jamur yang umum menyerang tanaman padi.',
-      symptoms: 'Bercak berbentuk belah ketupat dengan pusat abu-abu.',
-      causes: 'Jamur Magnaporthe oryzae.',
+      description:
+          'Penyakit utama tanaman padi yang menyerang helai daun pada fase '
+          'vegetatif dan berpotensi berlanjut menjadi blas leher malai.',
+      symptoms:
+          'Bercak khas berbentuk belah ketupat (mata/spindle) meruncing di '
+          'kedua ujung dengan pusat abu-abu keputihan dan tepi cokelat kemerahan.',
+      causes:
+          'Jamur Pyricularia oryzae (teleomorf: Magnaporthe oryzae), dipicu '
+          'embun berkepanjangan, jarak tanam terlalu rapat, dan pupuk nitrogen (Urea) berlebih.',
       treatment:
-          '1. Kurangi pemupukan nitrogen berlebih.\n'
-          '2. Jaga jarak tanam agar sirkulasi udara baik.\n'
-          '3. Konsultasikan fungisida yang sesuai pada penyuluh.',
+          '1. Hindari pemupukan nitrogen (Urea) berlebihan dan imbangi dengan kalium (K).\n'
+          '2. Atur jarak tanam (mis. jajar legowo) serta pengairan berselang agar kelembapan tajuk turun.\n'
+          '3. Konsultasikan aplikasi fungisida sasaran blas pada petugas POPT/penyuluh setempat.',
     ),
     Disease(
       id: 'padi_sehat',
       plantId: 'padi',
       labelApi: 'Rice_healthy',
       name: 'Padi Sehat',
-      description: 'Daun padi tidak menunjukkan gejala penyakit.',
-      symptoms: 'Warna daun hijau merata.',
+      description:
+          'Helai daun padi sehat tanpa lesi belah ketupat maupun hawar daun.',
+      symptoms: 'Daun hijau segar merata, tegak proporsional, tanpa bercak nekrotik.',
       causes: '-',
-      treatment: 'Pertahankan pengairan dan pemupukan sesuai jadwal tanam.',
+      treatment:
+          'Pertahankan pengaturan air berselang dan pemupukan berimbang sesuai kalender tanam.',
       isHealthy: true,
     ),
     Disease(
@@ -99,28 +121,31 @@ class DiseaseRepository {
       labelApi: 'Mango_Anthracnose',
       name: 'Antraknosa',
       description:
-          'Penyakit jamur yang umum menyerang daun, bunga, dan buah mangga, '
-          'ditandai bercak hitam kecokelatan yang dapat meluas dan '
-          'menyatu pada kondisi lembap.',
+          'Penyakit jamur utama pada tanaman mangga yang menyerang daun muda, '
+          'malai bunga, hingga buah, terutama saat curah hujan tinggi.',
       symptoms:
-          'Bercak cokelat kehitaman tidak beraturan pada daun, kadang '
-          'dengan tepi kekuningan; pada serangan berat daun dapat mengering '
-          'dan rontok.',
-      causes: 'Jamur Colletotrichum gloeosporioides, berkembang pada musim hujan.',
+          'Bercak cokelat tua hingga hitam tidak beraturan pada helaian atau '
+          'tepi daun; bercak meluas dan menyatu sehingga jaringan daun mengering, '
+          'pecah/berlubang (shot-hole), dan rontok.',
+      causes:
+          'Jamur Colletotrichum gloeosporioides, berkembang pesat pada musim hujan '
+          'dan tajuk pohon yang rimbun-lembap.',
       treatment:
-          '1. Pangkas dan buang daun/ranting yang terinfeksi berat.\n'
-          '2. Jaga sirkulasi udara dengan jarak tanam yang cukup.\n'
-          '3. Konsultasikan penggunaan fungisida pada penyuluh setempat.',
+          '1. Lakukan pemangkasan sanitasi pada ranting/daun terinfeksi agar cahaya matahari masuk ke tajuk.\n'
+          '2. Bersihkan sisa guguran daun dan ranting sakit di bawah kanopi pohon.\n'
+          '3. Konsultasikan jadwal penyemprotan fungisida pelindung (terutama fase tunas/bunga) pada penyuluh setempat.',
     ),
     Disease(
       id: 'mangga_sehat',
       plantId: 'mangga',
       labelApi: 'Mango_healthy',
       name: 'Mangga Sehat',
-      description: 'Daun mangga tidak menunjukkan gejala penyakit.',
-      symptoms: 'Warna daun hijau merata, tidak ada bercak.',
+      description:
+          'Daun mangga sehat, mengilap normal, tanpa gejala nekrosis antraknosa.',
+      symptoms: 'Warna daun hijau merata, permukaan utuh tanpa bercak hitam.',
       causes: '-',
-      treatment: 'Pertahankan penyiraman dan pemupukan sesuai jadwal perawatan.',
+      treatment:
+          'Pertahankan pemangkasan pemeliharaan tajuk, sanitasi kebun, dan pemupukan rutin.',
       isHealthy: true,
     ),
   ];

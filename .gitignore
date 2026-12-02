@@ -34,3 +34,15 @@ migrate_working_dir/
 **/android/app/build/
 **/ios/Flutter/Flutter.podspec
 **/ios/Pods/
+
+# Python ML Backend virtual environment & cache
+backend/.venv/
+backend/**/__pycache__/
+.pytest_cache/
+backend/dataset/raw/
+
+# Pastikan berkas log pengujian di folder logs/ tetap terlacak di Git
+!logs/*.log
+!logs/*.csv
+!logs/*.json
+!logs/*.md

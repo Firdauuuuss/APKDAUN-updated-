@@ -52,7 +52,7 @@ class PreviewScreen extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        'Tanaman: ${provider.selectedPlant?.name ?? 'Tidak dipilih'}',
+                        'Tanaman: ${provider.selectedPlant?.name ?? 'Deteksi Otomatis'}',
                         style: const TextStyle(fontSize: 14),
                       ),
                     ),

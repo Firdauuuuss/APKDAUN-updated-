@@ -1,0 +1,212 @@
+[
+  {
+    "photo_id": "P01",
+    "filename": "leaf_01_Tomato_Late_blight.jpg",
+    "ground_truth_label": "Tomato_Late_blight",
+    "plant_id": "tomat",
+    "original_size_bytes": 12676
+  },
+  {
+    "photo_id": "P02",
+    "filename": "leaf_02_Tomato_Late_blight.jpg",
+    "ground_truth_label": "Tomato_Late_blight",
+    "plant_id": "tomat",
+    "original_size_bytes": 13113
+  },
+  {
+    "photo_id": "P03",
+    "filename": "leaf_03_Tomato_Late_blight.jpg",
+    "ground_truth_label": "Tomato_Late_blight",
+    "plant_id": "tomat",
+    "original_size_bytes": 24970
+  },
+  {
+    "photo_id": "P04",
+    "filename": "leaf_04_Tomato_Late_blight.jpg",
+    "ground_truth_label": "Tomato_Late_blight",
+    "plant_id": "tomat",
+    "original_size_bytes": 7555
+  },
+  {
+    "photo_id": "P05",
+    "filename": "leaf_05_Tomato_healthy.jpg",
+    "ground_truth_label": "Tomato_healthy",
+    "plant_id": "tomat",
+    "original_size_bytes": 35782
+  },
+  {
+    "photo_id": "P06",
+    "filename": "leaf_06_Tomato_healthy.jpg",
+    "ground_truth_label": "Tomato_healthy",
+    "plant_id": "tomat",
+    "original_size_bytes": 36280
+  },
+  {
+    "photo_id": "P07",
+    "filename": "leaf_07_Tomato_healthy.jpg",
+    "ground_truth_label": "Tomato_healthy",
+    "plant_id": "tomat",
+    "original_size_bytes": 28814
+  },
+  {
+    "photo_id": "P08",
+    "filename": "leaf_08_Tomato_healthy.jpg",
+    "ground_truth_label": "Tomato_healthy",
+    "plant_id": "tomat",
+    "original_size_bytes": 23583
+  },
+  {
+    "photo_id": "P09",
+    "filename": "leaf_09_Pepper_Bacterial_spot.jpg",
+    "ground_truth_label": "Pepper_Bacterial_spot",
+    "plant_id": "cabai",
+    "original_size_bytes": 30837
+  },
+  {
+    "photo_id": "P10",
+    "filename": "leaf_10_Pepper_Bacterial_spot.jpg",
+    "ground_truth_label": "Pepper_Bacterial_spot",
+    "plant_id": "cabai",
+    "original_size_bytes": 24875
+  },
+  {
+    "photo_id": "P11",
+    "filename": "leaf_11_Pepper_Bacterial_spot.jpg",
+    "ground_truth_label": "Pepper_Bacterial_spot",
+    "plant_id": "cabai",
+    "original_size_bytes": 29421
+  },
+  {
+    "photo_id": "P12",
+    "filename": "leaf_12_Pepper_Bacterial_spot.jpg",
+    "ground_truth_label": "Pepper_Bacterial_spot",
+    "plant_id": "cabai",
+    "original_size_bytes": 30887
+  },
+  {
+    "photo_id": "P13",
+    "filename": "leaf_13_Pepper_healthy.jpg",
+    "ground_truth_label": "Pepper_healthy",
+    "plant_id": "cabai",
+    "original_size_bytes": 25627
+  },
+  {
+    "photo_id": "P14",
+    "filename": "leaf_14_Pepper_healthy.jpg",
+    "ground_truth_label": "Pepper_healthy",
+    "plant_id": "cabai",
+    "original_size_bytes": 21835
+  },
+  {
+    "photo_id": "P15",
+    "filename": "leaf_15_Pepper_healthy.jpg",
+    "ground_truth_label": "Pepper_healthy",
+    "plant_id": "cabai",
+    "original_size_bytes": 22736
+  },
+  {
+    "photo_id": "P16",
+    "filename": "leaf_16_Pepper_healthy.jpg",
+    "ground_truth_label": "Pepper_healthy",
+    "plant_id": "cabai",
+    "original_size_bytes": 19711
+  },
+  {
+    "photo_id": "P17",
+    "filename": "leaf_17_Rice_Blast.jpg",
+    "ground_truth_label": "Rice_Blast",
+    "plant_id": "padi",
+    "original_size_bytes": 14648
+  },
+  {
+    "photo_id": "P18",
+    "filename": "leaf_18_Rice_Blast.jpg",
+    "ground_truth_label": "Rice_Blast",
+    "plant_id": "padi",
+    "original_size_bytes": 7681
+  },
+  {
+    "photo_id": "P19",
+    "filename": "leaf_19_Rice_Blast.jpg",
+    "ground_truth_label": "Rice_Blast",
+    "plant_id": "padi",
+    "original_size_bytes": 13341
+  },
+  {
+    "photo_id": "P20",
+    "filename": "leaf_20_Rice_Blast.jpg",
+    "ground_truth_label": "Rice_Blast",
+    "plant_id": "padi",
+    "original_size_bytes": 12878
+  },
+  {
+    "photo_id": "P21",
+    "filename": "leaf_21_Rice_healthy.jpg",
+    "ground_truth_label": "Rice_healthy",
+    "plant_id": "padi",
+    "original_size_bytes": 78244
+  },
+  {
+    "photo_id": "P22",
+    "filename": "leaf_22_Rice_healthy.jpg",
+    "ground_truth_label": "Rice_healthy",
+    "plant_id": "padi",
+    "original_size_bytes": 83025
+  },
+  {
+    "photo_id": "P23",
+    "filename": "leaf_23_Rice_healthy.jpg",
+    "ground_truth_label": "Rice_healthy",
+    "plant_id": "padi",
+    "original_size_bytes": 69838
+  },
+  {
+    "photo_id": "P24",
+    "filename": "leaf_24_Rice_healthy.jpg",
+    "ground_truth_label": "Rice_healthy",
+    "plant_id": "padi",
+    "original_size_bytes": 136183
+  },
+  {
+    "photo_id": "P25",
+    "filename": "leaf_25_Mango_Anthracnose.jpg",
+    "ground_truth_label": "Mango_Anthracnose",
+    "plant_id": "mangga",
+    "original_size_bytes": 8287
+  },
+  {
+    "photo_id": "P26",
+    "filename": "leaf_26_Mango_Anthracnose.jpg",
+    "ground_truth_label": "Mango_Anthracnose",
+    "plant_id": "mangga",
+    "original_size_bytes": 8098
+  },
+  {
+    "photo_id": "P27",
+    "filename": "leaf_27_Mango_Anthracnose.jpg",
+    "ground_truth_label": "Mango_Anthracnose",
+    "plant_id": "mangga",
+    "original_size_bytes": 10113
+  },
+  {
+    "photo_id": "P28",
+    "filename": "leaf_28_Mango_healthy.jpg",
+    "ground_truth_label": "Mango_healthy",
+    "plant_id": "mangga",
+    "original_size_bytes": 10178
+  },
+  {
+    "photo_id": "P29",
+    "filename": "leaf_29_Mango_healthy.jpg",
+    "ground_truth_label": "Mango_healthy",
+    "plant_id": "mangga",
+    "original_size_bytes": 8461
+  },
+  {
+    "photo_id": "P30",
+    "filename": "leaf_30_Mango_healthy.jpg",
+    "ground_truth_label": "Mango_healthy",
+    "plant_id": "mangga",
+    "original_size_bytes": 9418
+  }
+]

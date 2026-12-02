@@ -19,9 +19,13 @@ class AppColors {
 class AppConfig {
   AppConfig._();
 
-  /// Alamat dasar ML API. Dipakai oleh [RestMlApiService] apabila backend
-  /// sudah tersedia (lihat `lib/services/ml_api_service.dart`).
-  static const String mlApiBaseUrl = 'https://example.com';
+  /// Alamat dasar layanan REST ML nyata (`POST /api/v1/predict`).
+  /// Dapat diubah saat kompilasi melalui `--dart-define=ML_API_BASE_URL=...`
+  /// atau saat runtime melalui menu Pengaturan Server ML di halaman Profil.
+  static const String mlApiBaseUrl = String.fromEnvironment(
+    'ML_API_BASE_URL',
+    defaultValue: 'http://127.0.0.1:8000',
+  );
 
   /// Ambang tingkat keyakinan minimum agar hasil deteksi dianggap layak
   /// ditampilkan sebagai diagnosis, bukan sekadar tebakan lemah (F-09).

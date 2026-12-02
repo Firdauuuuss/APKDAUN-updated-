@@ -1,0 +1,72 @@
+{
+  "generated_at": "2026-12-02T08:07:00",
+  "model_version": "2.0.0-dinov2-field-onnx",
+  "total_combinations": 450,
+  "protocol": "30 foto asli held-out x 3 profil jaringan x 5 ulangan = 450 uji",
+  "compression_30_photos_kb": {
+    "orig_min_kb": 7.38,
+    "orig_median_kb": 21.76,
+    "orig_max_kb": 132.99,
+    "compressed_min_kb": 5.58,
+    "compressed_median_kb": 15.27,
+    "compressed_max_kb": 93.9
+  },
+  "latency_by_profile": {
+    "wifi": {
+      "profile_name": "Wi-Fi Stabil (20 Mbps / RTT 22 ms)",
+      "total_runs": 150,
+      "successful_runs": 150,
+      "timeout_count": 0,
+      "timeout_pct": 0.0,
+      "e2e_median_ms": 275.09,
+      "e2e_p95_ms": 312.24,
+      "e2e_mean_ms": 275.51,
+      "e2e_min_ms": 233.19,
+      "e2e_max_ms": 333.05,
+      "api_median_ms": 265.24,
+      "api_p95_ms": 297.67,
+      "compression_median_ms": 9.53,
+      "detection_accuracy_pct": 100.0
+    },
+    "4g_lte": {
+      "profile_name": "Seluler 4G LTE (3,5 Mbps / RTT 72 ms)",
+      "total_runs": 150,
+      "successful_runs": 150,
+      "timeout_count": 0,
+      "timeout_pct": 0.0,
+      "e2e_median_ms": 354.22,
+      "e2e_p95_ms": 540.9,
+      "e2e_mean_ms": 390.3,
+      "e2e_min_ms": 299.87,
+      "e2e_max_ms": 1590.28,
+      "api_median_ms": 344.75,
+      "api_p95_ms": 526.64,
+      "compression_median_ms": 9.6,
+      "detection_accuracy_pct": 100.0
+    },
+    "3g_rural": {
+      "profile_name": "Seluler 3G / Lahan Sinyal Lemah (384 kbps / RTT 280 ms)",
+      "total_runs": 150,
+      "successful_runs": 145,
+      "timeout_count": 5,
+      "timeout_pct": 3.33,
+      "e2e_median_ms": 883.96,
+      "e2e_p95_ms": 1932.46,
+      "e2e_mean_ms": 1051.95,
+      "e2e_min_ms": 585.69,
+      "e2e_max_ms": 3350.16,
+      "api_median_ms": 874.67,
+      "api_p95_ms": 1923.68,
+      "compression_median_ms": 9.61,
+      "detection_accuracy_pct": 100.0
+    }
+  },
+  "network_disruption_and_domain_scenarios": {
+    "TC-21_offline_socket_error": "LULUS",
+    "TC-22_server_error_http_500": "LULUS",
+    "TC-23_request_timeout_exceeded": "LULUS",
+    "TC-29_retry_recovery_and_offline_history": "LULUS",
+    "TC-37_E02_non_leaf_rejection": "LULUS",
+    "TC-38_E02_plant_mismatch_rejection": "LULUS"
+  }
+}
